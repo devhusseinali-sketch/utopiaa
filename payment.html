@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ادفع عربون طلبك — UTOPIA</title>
+<meta name="description" content="ادفع عربون 25% من قيمة طلبك في UTOPIA عن طريق إنستاباي، فيزا تيلدا أو المحفظة الإلكترونية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .pay-hero{padding:150px 0 50px; position:relative;}
+  .pay-hero::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 60% 50% at 75% 0%, rgba(139,124,255,0.16), transparent 60%);
+    z-index:0;
+  }
+  .pay-hero > .container{position:relative; z-index:1;}
+  .back-link{display:inline-flex; align-items:center; gap:8px; color:var(--text-muted); font-size:.88rem; font-weight:700; margin-bottom:24px;}
+  .back-link:hover{color:var(--amber);}
+  .back-link svg{width:18px;height:18px;}
+
+  .pay-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:start; padding-bottom:110px;}
+
+  /* Calculator */
+  .calc-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+    padding:32px 28px; position:sticky; top:110px;
+  }
+  .calc-card h2{font-size:1.3rem; margin-bottom:8px;}
+  .calc-card .sub{color:var(--text-muted); font-size:.88rem; line-height:1.8; margin-bottom:24px;}
+  .field-label{display:block; font-size:.85rem; font-weight:700; color:var(--text-muted); margin-bottom:10px;}
+  .order-select{
+    width:100%; background:var(--bg-soft); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; font-size:1rem; font-weight:700; color:var(--text);
+    font-family:'Tajawal'; outline:none; transition:border-color .2s ease;
+    margin-bottom:20px; cursor:pointer;
+  }
+  .order-select:focus{border-color:var(--amber);}
+  .calc-results{display:none; flex-direction:column; gap:12px; margin-bottom:20px;}
+  .calc-results.visible{display:flex;}
+  .calc-result{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:16px;
+    padding:18px 20px; text-align:center;
+  }
+  .calc-result.highlight{border-color:var(--amber);}
+  .calc-result .lbl{font-size:.82rem; color:var(--text-muted); font-weight:700; margin-bottom:6px;}
+  .calc-result .val{font-family:'Baloo 2'; font-size:2rem; font-weight:800; color:var(--text);}
+  .calc-result.highlight .val{color:var(--amber); font-size:2.2rem;}
+  .calc-result .val small{font-size:1rem; color:var(--text-muted); font-weight:700;}
+  .calc-result .val .old-price{
+    text-decoration:line-through; color:var(--text-muted); font-size:1.3rem;
+    margin-left:10px; opacity:.7;
+  }
+  .discount-badge{
+    display:inline-block; margin-top:8px; background:rgba(47,191,113,.15); color:#2FBF71;
+    font-size:.78rem; font-weight:800; padding:5px 12px; border-radius:999px;
+  }
+  .discount-field{margin-bottom:8px;}
+  .discount-wrap{display:flex; gap:10px;}
+  .discount-wrap input{
+    flex:1; background:var(--bg-soft); border:1px solid var(--line); border-radius:12px;
+    padding:13px 16px; font-size:.95rem; font-weight:700; color:var(--text);
+    font-family:'Baloo 2'; outline:none; transition:border-color .2s ease;
+    letter-spacing:1px; text-transform:uppercase;
+  }
+  .discount-wrap input:focus{border-color:var(--amber);}
+  .discount-wrap button{
+    flex-shrink:0; background:var(--ink); color:var(--amber); border:none; border-radius:12px;
+    padding:13px 18px; font-size:.85rem; font-weight:800; transition:.2s ease;
+  }
+  .discount-wrap button:hover{transform:translateY(-1px);}
+  .discount-msg{font-size:.8rem; font-weight:700; margin-top:8px; min-height:1.2em;}
+  .discount-msg.ok{color:#2FBF71;}
+  .discount-msg.err{color:#e85d5d;}
+  .discount-one-code{font-size:.75rem; color:var(--text-muted); margin-top:6px; text-align:center;}
+  .calc-note{font-size:.78rem; color:var(--text-muted); text-align:center; line-height:1.7; margin-top:14px;}
+  .calc-custom-msg{
+    display:none; background:var(--surface-2); border:1px solid var(--violet); border-radius:16px;
+    padding:20px; text-align:center; color:var(--text-muted); font-size:.9rem; line-height:1.8;
+    margin-bottom:20px;
+  }
+  .calc-custom-msg.visible{display:block;}
+
+  /* Payment methods */
+  .methods-head{margin-bottom:24px;}
+  .methods-head h2{font-size:1.3rem; margin-bottom:8px;}
+  .methods-head p{color:var(--text-muted); font-size:.9rem; line-height:1.8;}
+  .method-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:24px 22px; display:flex; flex-direction:column; gap:14px; margin-bottom:18px;
+  }
+  .method-top{display:flex; align-items:center; gap:12px;}
+  .method-icn{
+    width:42px; height:42px; border-radius:12px; background:var(--ink); color:var(--amber);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .method-icn svg{width:22px;height:22px;}
+  .method-top h3{font-size:1.02rem;}
+  .method-top span{font-size:.78rem; color:var(--text-muted); font-weight:700;}
+  .copy-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--bg-soft); border:1px solid var(--line); border-radius:12px;
+    padding:13px 16px;
+  }
+  .copy-row .val{font-family:'Baloo 2'; font-size:1.05rem; font-weight:700; direction:ltr; text-align:left; letter-spacing:.5px;}
+  .copy-row button{
+    flex-shrink:0; background:var(--amber); color:var(--ink); border:none; border-radius:8px;
+    padding:8px 14px; font-size:.78rem; font-weight:800; transition:.2s ease;
+  }
+  .copy-row button:hover{transform:translateY(-1px);}
+  .copy-row button.copied{background:#2FBF71; color:#fff;}
+  .method-name{font-size:.82rem; color:var(--text-muted);}
+  .method-name strong{color:var(--text); font-weight:800;}
+
+  .confirm-card{
+    background:var(--surface-2); border:1px solid var(--violet); border-radius:var(--radius-md);
+    padding:24px 22px; margin-top:6px;
+  }
+  .confirm-card h4{font-size:1rem; margin-bottom:10px;}
+  .confirm-card p{color:var(--text-muted); font-size:.88rem; line-height:1.85; margin-bottom:16px;}
+  .confirm-actions{display:flex; gap:12px; flex-wrap:wrap;}
+
+  @media (max-width:900px){
+    .pay-grid{grid-template-columns:1fr;}
+    .calc-card{position:static;}
+  }
+  @media (max-width:640px){
+    .pay-hero{padding:120px 0 30px;}
+  }
+</style>
+</head>
+<body data-page-title="pay.meta.title" data-meta-desc="pay.meta.description">
+
+<header id="site-header" class="scrolled">
+  <div class="container nav-row">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="UTOPIA">
+      <span class="word">UTOPIA<span>.</span></span>
+    </a>
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+    <a class="nav-cta" href="https://wa.me/201004494667" data-i18n-wa="wa.payConfirm" target="_blank" rel="noopener" data-i18n="pay.nav.cta">
+      تواصل واتساب
+    </a>
+  </div>
+</header>
+
+<section class="pay-hero">
+  <div class="container">
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span data-i18n="pay.back">رجوع للموقع</span>
+    </a>
+    <span class="tag" data-i18n="pay.tag">دفع العربون</span>
+    <h1 style="font-size:clamp(1.9rem,3.6vw,2.6rem); margin-bottom:14px;" data-i18n="pay.title">احجز مكانك في طابور الشغل بعربون 25%</h1>
+    <p style="color:var(--text-muted); max-width:60ch; line-height:1.85;" data-i18n="pay.lead">بعد ما تتفق معايا على تفاصيل طلبك وسعره النهائي على واتساب، ادفع 25% من المبلغ عربون علشان نبدأ التنفيذ، والباقي بيتدفع بعد ما تشوف الشغل وترضى عنه.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container pay-grid">
+
+    <!-- Calculator -->
+    <div class="calc-card">
+      <h2 data-i18n="pay.calc.title">احسب قيمة العربون</h2>
+      <p class="sub" data-i18n="pay.calc.sub">اختار نوع طلبك من القائمة وهيظهرلك السعر الكامل وقيمة العربون (25%) أوتوماتيك.</p>
+      <label class="field-label" for="orderType" data-i18n="pay.calc.orderType">نوع الطلب</label>
+      <select id="orderType" class="order-select">
+        <option value="" data-i18n="pay.calc.choose">اختار نوع الطلب...</option>
+        <option value="150" data-i18n="pay.order.o150">بوست سوشيال ميديا — 150 جنيه</option>
+        <option value="1200" data-i18n="pay.order.o1200">باقة سوشيال ميديا شهرية — 1,200 جنيه</option>
+        <option value="1800" data-i18n="pay.order.o1800">إدارة صفحات شخصية — 1,800 جنيه / شهر</option>
+        <option value="400" data-i18n="pay.order.o400">لوجو وهوية بصرية — 400 جنيه</option>
+        <option value="200" data-i18n="pay.order.o200">اسايمنت / بريزنتيشن جامعي — 200 جنيه</option>
+        <option value="120" data-i18n="pay.order.o120">تصميمات مطبوعة — 120 جنيه</option>
+        <option value="custom" data-i18n="pay.order.custom">مشروع تخرج / موقع إلكتروني — حسب الطلب</option>
+      </select>
+
+      <div class="calc-custom-msg" id="customMsg">
+        <span data-i18n="pay.calc.custom">السعر ده بيتحدد حسب تفاصيل مشروعك — تواصل معايا على واتساب الأول علشان نتفق على السعر، وبعدين ارجع ادفع العربون من هنا.</span>
+        <br><br>
+        <a class="btn btn-primary" href="https://wa.me/201004494667" data-i18n-wa="wa.projectPrice" target="_blank" rel="noopener" data-i18n="pay.calc.customBtn">تواصل واتساب</a>
+      </div>
+
+      <div class="calc-results" id="calcResults">
+        <div class="calc-result">
+          <div class="lbl" data-i18n="pay.calc.total">السعر الكلي للطلب</div>
+          <div class="val" id="totalPrice">—</div>
+          <div class="discount-badge" id="discountBadge" style="display:none;"></div>
+        </div>
+        <div class="calc-result highlight">
+          <div class="lbl" data-i18n="pay.calc.deposit">المبلغ المطلوب دفعه كعربون (25%)</div>
+          <div class="val" id="depositResult">0 <small data-i18n="pay.currency">جنيه</small></div>
+        </div>
+      </div>
+
+      <div class="discount-field" id="discountField" style="display:none;">
+        <label class="field-label" for="discountCode" data-i18n="pay.calc.discount">كود خصم</label>
+        <div class="discount-wrap">
+          <input type="text" id="discountCode" placeholder="UTOPIA10" maxlength="12" autocomplete="off">
+          <button type="button" id="applyDiscount" data-i18n="pay.calc.apply">تطبيق</button>
+        </div>
+        <div class="discount-msg" id="discountMsg"></div>
+        <p class="discount-one-code" data-i18n="pay.discount.oneCode">كود واحد بس لكل طلب</p>
+      </div>
+
+      <p class="calc-note" data-i18n="pay.calc.note">الـ75% الباقية بتتدفع بعد المعاينة وقبل التسليم النهائي مباشرة.</p>
+    </div>
+
+    <!-- Payment methods -->
+    <div>
+      <div class="methods-head">
+        <h2 data-i18n="pay.methods.title">طرق الدفع المتاحة</h2>
+        <p data-i18n="pay.methods.sub">اختار الطريقة الأسهل بالنسبالك وحوّل المبلغ اللي ظهرلك في الحاسبة على الحساب التالي:</p>
+      </div>
+
+      <div class="method-card">
+        <div class="method-top">
+          <div class="method-icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></div>
+          <div>
+            <h3 data-i18n="pay.m1.title">إنستاباي / محفظة إلكترونية</h3>
+            <span data-i18n="pay.m1.sub">تحويل فوري برقم الموبايل</span>
+          </div>
+        </div>
+        <div class="copy-row">
+          <span class="val" id="instapayNum">01004494667</span>
+          <button type="button" class="copy-btn" data-copy="01004494667" data-i18n="pay.copy">نسخ الرقم</button>
+        </div>
+        <span class="method-name"><span data-i18n="pay.accountName">باسم:</span> <strong dir="ltr">Hussein Ali Hussein Mostafa</strong></span>
+      </div>
+
+      <div class="method-card">
+        <div class="method-top">
+          <div class="method-icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 16h.01"/><path d="M10 16h4"/></svg></div>
+          <div>
+            <h3 data-i18n="pay.m2.title">حساب بنكي — إنستاباي</h3>
+            <span data-i18n="pay.m2.sub">تحويل برقم الحساب البنكي</span>
+          </div>
+        </div>
+        <div class="copy-row">
+          <span class="val" id="bankNum">5078 0350 5927 2510</span>
+          <button type="button" class="copy-btn" data-copy="5078035059272510" data-i18n="pay.copy">نسخ الرقم</button>
+        </div>
+        <span class="method-name"><span data-i18n="pay.accountName">باسم:</span> <strong dir="ltr">Hussein Ali Hussein Mostafa</strong></span>
+      </div>
+
+      <div class="method-card">
+        <div class="method-top">
+          <div class="method-icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+          <div>
+            <h3 data-i18n="pay.m3.title">فيزا تيلدا</h3>
+            <span data-i18n="pay.m3.sub">تحويل من كارت لكارت</span>
+          </div>
+        </div>
+        <div class="copy-row">
+          <span class="val" id="teldaNum">5484 4603 4749 8149</span>
+          <button type="button" class="copy-btn" data-copy="5484460347498149" data-i18n="pay.copy">نسخ الرقم</button>
+        </div>
+        <span class="method-name"><span data-i18n="pay.accountName">باسم:</span> <strong dir="ltr">Hussein Ali Hussein Mostafa</strong></span>
+      </div>
+
+      <div class="confirm-card">
+        <h4 data-i18n="pay.confirm.title">بعد ما تدفع 👇</h4>
+        <p data-i18n="pay.confirm.desc">ابعتلي صورة من إيصال أو إشعار التحويل على واتساب أو الإيميل مع اسمك ونوع طلبك، علشان أأكد استلام العربون وأبدأ معاك في الشغل على طول.</p>
+        <div class="confirm-actions">
+          <a class="btn btn-primary" href="https://wa.me/201004494667" data-i18n-wa="wa.payReceipt" target="_blank" rel="noopener" data-i18n="pay.confirm.wa">ابعت إيصال الدفع واتساب</a>
+          <a class="btn btn-ghost" href="mailto:dev.hussein.ali@gmail.com" data-mail="dev.hussein.ali@gmail.com" data-i18n-mail="pay.mail.subject" data-i18n="pay.confirm.email">ابعته إيميل</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-bottom" style="border-top:none; padding-top:0;">
+      <span data-i18n="footer.copyright">© 2026 UTOPIA — جميع الحقوق محفوظة</span>
+      <div class="social-row">
+        <a href="https://instagram.com/utopia.clipper" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://wa.me/201004494667" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.27-1.38a9.9 9.9 0 004.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.37c0-4.55 3.7-8.25 8.25-8.25 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 012.41 5.83c0 4.55-3.7 8.22-8.25 8.22z"/></svg>
+        </a>
+        <a href="mailto:dev.hussein.ali@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UTOPIA — استوديو تصميم لطلاب الجامعات والبراندات</title>
+<meta name="description" content="UTOPIA استوديو تصميم متكامل: تصميمات سوشيال ميديا، لوجوهات، اسايمنتات وبروجكتات جامعية. اشتغلنا مع عملاء من جامعة الجلالة، النهضة، اريزونا، السويس الأهلية وبدر بالقاهرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="meta.title" data-meta-desc="meta.description">
+
+<div id="cursor-glow"></div>
+
+<header id="site-header">
+  <div class="container nav-row">
+    <a href="#home" class="brand">
+      <img src="assets/logo.png" alt="UTOPIA" id="chatLogoTrigger">
+      <span class="word">UTOPIA<span>.</span></span>
+    </a>
+    <nav class="links">
+      <a href="#home" data-i18n="nav.home">الرئيسية</a>
+      <a href="#services" data-i18n="nav.services">خدماتنا</a>
+      <a href="#universities" data-i18n="nav.universities">جامعاتنا</a>
+      <a href="#pricing" data-i18n="nav.pricing">الأسعار</a>
+      <a href="#" id="faqNavTrigger" data-i18n="nav.faq">الأسئلة الشائعة</a>
+      <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+    </nav>
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+    <a class="nav-cta" href="payment.html" data-i18n="nav.cta">
+      اطلب تصميمك
+    </a>
+    <button class="burger" id="burgerBtn" data-i18n-aria="nav.menuOpen" aria-label="فتح القائمة"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button type="button" class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Switch language">EN</button>
+  <a href="#home" data-i18n="nav.home">الرئيسية</a>
+  <a href="#services" data-i18n="nav.services">خدماتنا</a>
+  <a href="#universities" data-i18n="nav.universities">جامعاتنا</a>
+  <a href="#pricing" data-i18n="nav.pricing">الأسعار</a>
+  <a href="#" id="faqNavTriggerMobile" data-i18n="nav.faq">الأسئلة الشائعة</a>
+  <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+</div>
+
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">استوديو تصميم لطلاب الجامعات والبراندات</span></span>
+      <h1 data-i18n-html="hero.title">تصميم بيوصّل فكرتك… مش بس بيملا مساحة <em>فاضية</em></h1>
+      <p class="lead" data-i18n="hero.lead">يوتوبيا استوديو تصميم متكامل: من بوستات السوشيال ميديا واللوجوهات لأي مدرس أو براند، لحد الاسايمنتات والبروجكتات الجامعية بشكل احترافي ومنظم.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="payment.html" data-i18n="hero.ctaPrimary">
+          اطلب تصميمك دلوقتي
+        </a>
+        <a class="btn btn-ghost" href="#pricing" data-i18n="hero.ctaSecondary">شوف الأسعار</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="hero.trust1">تسليم سريع ومنظم</span></span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="hero.trust2">تعديلات حتى ترضى</span></span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="hero.trust3">تواصل مباشر معايا</span></span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="logo-orbit">
+        <div class="logo-ring"></div>
+        <div class="logo-ring r2"></div>
+        <img id="hero-logo" src="assets/logo.png" alt="UTOPIA logo">
+        <span class="float-chip c1" data-i18n="hero.chip1">🎨 سوشيال ميديا</span>
+        <span class="float-chip c2" data-i18n="hero.chip2">🎓 اسايمنتات</span>
+        <span class="float-chip c3" data-i18n="hero.chip3">✨ لوجوهات</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="services.tag">خدماتنا</span>
+      <h2 data-i18n="services.title">كل اللي محتاجه من تصميم… في مكان واحد</h2>
+      <p data-i18n="services.desc">سواء طالب محتاج اسايمنت يتسلّم بشكل لايق، أو مدرّس أو براند عايز يبان أحسن على السوشيال ميديا — يوتوبيا بتغطي كل ده.</p>
+    </div>
+    <div class="services-grid">
+      <div class="sticker reveal">
+        <span class="price-peel" data-i18n="services.s1.peel">من 150 ج</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 13l4-4 4 4 5-6 5 6"/><circle cx="8" cy="8" r="1.4"/></svg></div>
+        <h3 data-i18n="services.s1.title">تصميمات سوشيال ميديا</h3>
+        <p data-i18n="services.s1.desc">بوستات، ستوريز، أغلفة وهوية بصرية لصفحتك على إنستجرام وفيسبوك وتيك توك.</p>
+      </div>
+      <div class="sticker reveal">
+        <span class="price-peel" data-i18n="services.s2.peel">من 1800 ج/شهر</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M8 14l2.5 2.5L16 11"/></svg></div>
+        <h3 data-i18n="services.s2.title">إدارة صفحات شخصية</h3>
+        <p data-i18n="services.s2.desc">نشر منتظم طول الشهر، متابعة الرسايل والتعليقات، وتقرير بسيط بالأداء — تبقى مرتاح وصفحتك شغالة.</p>
+      </div>
+      <div class="sticker reveal">
+        <span class="price-peel" data-i18n="services.s3.peel">من 200 ج</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <h3 data-i18n="services.s3.title">اسايمنتات وبروجكتات جامعية</h3>
+        <p data-i18n="services.s3.desc">تصميم بريزنتيشنز وتقارير وبوسترات بحثية بشكل احترافي يناسب متطلبات المادة.</p>
+      </div>
+      <div class="sticker reveal">
+        <span class="price-peel" data-i18n="services.s4.peel">من 400 ج</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <h3 data-i18n="services.s4.title">لوجوهات وهويات بصرية</h3>
+        <p data-i18n="services.s4.desc">لوجو وهوية متكاملة لبراندك أو صفحتك أو مشروعك، بألوان وخطوط بتعبّر عنك.</p>
+      </div>
+      <div class="sticker reveal">
+        <span class="price-peel" data-i18n="services.s5.peel">من 120 ج</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+        <h3 data-i18n="services.s5.title">تصميمات مطبوعة</h3>
+        <p data-i18n="services.s5.desc">كروت شخصية، بوسترات، رول أب وأي تصميم محتاج يتطبع بجودة عالية.</p>
+      </div>
+      <div class="sticker reveal">
+        <span class="price-peel" data-i18n="services.s6.peel">حسب الطلب</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20"/><circle cx="5.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="7.7" cy="6.5" r=".6" fill="currentColor"/><path d="M7 18l2 2 6-7"/></svg></div>
+        <h3 data-i18n="services.s6.title">تصميم وتنفيذ المواقع الإلكترونية</h3>
+        <p data-i18n="services.s6.desc">من فكرة موقعك لحد موقع شغال فعليًا: تصميم واجهة احترافية وتنفيذ كامل لموقعك أو فكرتك أونلاين.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="uni-section" id="universities">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-bottom:46px;">
+      <span class="tag" data-i18n="uni.tag">جامعاتنا</span>
+      <h2 data-i18n="uni.title">اشتغلنا مع أكتر من عميل — جامعات ومدرسين</h2>
+      <p data-i18n="uni.desc">تعاملت مع طلاب من جامعات مختلفة في تصميم الاسايمنتات والبروجكتات والهويات الشخصية.</p>
+    </div>
+  </div>
+  <div class="marquee-wrap reveal">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- items injected by JS (duplicated for loop) -->
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="tag" data-i18n="pricing.tag">الأسعار</span>
+      <h2 data-i18n="pricing.title">أسعار واضحة لكل احتياج</h2>
+      <p data-i18n="pricing.desc">دي أسعار بداية تقريبية — السعر النهائي بيتحدد حسب تفاصيل وحجم كل طلب.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p1.title">بوست سوشيال ميديا</h3>
+        <p class="desc" data-i18n="pricing.p1.desc">تصميم بوست أو ستوري واحد لمنصة واحدة، بأبعاد مظبوطة وجاهز للنشر.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.from">يبدأ من</span><span class="num">150</span><span class="unit" data-i18n="pricing.unit">جنيه</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p1.f1">تصميم واحد عالي الجودة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p1.f2">تعديل مجاني مرة واحدة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p1.f3">تسليم خلال 24–48 ساعة</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=150" data-i18n="pricing.cta">اطلب الخدمة</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <span class="ribbon" data-i18n="pricing.ribbon">الأنسب للمتابعة الشهرية</span>
+        <h3 data-i18n="pricing.p2.title">باقة سوشيال ميديا شهرية</h3>
+        <p class="desc" data-i18n="pricing.p2.desc">حضور بصري متكامل على صفحتك طول الشهر، بدل ما تطلب تصميم لوحده كل مرة.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.from">يبدأ من</span><span class="num">1200</span><span class="unit" data-i18n="pricing.unitMonth">جنيه / شهر</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p2.f1">8 تصميمات شهريًا</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p2.f2">هوية بصرية موحّدة للصفحة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p2.f3">ملفات مصدر بعد التسليم</span></li>
+        </ul>
+        <a class="btn btn-primary" href="payment.html?order=1200" data-i18n="pricing.ctaBundle">اطلب الباقة</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p3.title">إدارة صفحات شخصية</h3>
+        <p class="desc" data-i18n="pricing.p3.desc">مش هتشغل بالك بصفحتك خالص — من النشر لحد الرد على المتابعين، كل ده بيتعمل بدل منك.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.from">يبدأ من</span><span class="num">1800</span><span class="unit" data-i18n="pricing.unitMonth">جنيه / شهر</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p3.f1">نشر منتظم على مدار الشهر</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p3.f2">متابعة الرسايل والتعليقات</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p3.f3">تقرير بسيط بالأداء كل شهر</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=1800" data-i18n="pricing.cta">اطلب الخدمة</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p4.title">لوجو وهوية بصرية</h3>
+        <p class="desc" data-i18n="pricing.p4.desc">لوجو احترافي بنسخ متعددة (ملون / أبيض وأسود) مع دليل استخدام مبسط.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.from">يبدأ من</span><span class="num">400</span><span class="unit" data-i18n="pricing.unit">جنيه</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p4.f1">3 أفكار مبدئية للاختيار منها</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p4.f2">ملفات بصيغ متعددة (PNG / PDF)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p4.f3">تعديلين مجانيين</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=400" data-i18n="pricing.cta">اطلب الخدمة</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p5.title">اسايمنت / بريزنتيشن جامعي</h3>
+        <p class="desc" data-i18n="pricing.p5.desc">تصميم سلايدات بالكامل بشكل احترافي ومنظم حسب متطلبات المادة أو الدكتور.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.from">يبدأ من</span><span class="num">200</span><span class="unit" data-i18n="pricing.unit">جنيه</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p5.f1">تصميم كامل لكل السلايدات</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p5.f2">رسوم بيانية وأيقونات مناسبة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p5.f3">ملف PowerPoint قابل للتعديل</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=200" data-i18n="pricing.cta">اطلب الخدمة</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p6.title">مشروع تخرج / بروجكت متكامل</h3>
+        <p class="desc" data-i18n="pricing.p6.desc">تصميم متكامل لمشروعك من الكافيهات للسلايد الأخير، بشكل يليق بمجهودك.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.price">السعر</span><span class="num" style="font-size:1.5rem;" data-i18n="pricing.custom">حسب الطلب</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p6.f1">هوية بصرية كاملة للمشروع</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p6.f2">بوستر + بريزنتيشن متناسقين</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p6.f3">جلسة مناقشة قبل التسليم</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=custom" data-i18n="pricing.ctaQuote">اطلب عرض سعر</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p7.title">تصميمات مطبوعة</h3>
+        <p class="desc" data-i18n="pricing.p7.desc">كروت شخصية، بوسترات، روول أب، وأي تصميم محتاج يتطبع بجودة عالية.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.from">يبدأ من</span><span class="num">120</span><span class="unit" data-i18n="pricing.unit">جنيه</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p7.f1">تصميم بمقاس طباعة دقيق</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p7.f2">ملف جاهز لأي مطبعة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p7.f3">تعديل مجاني مرة واحدة</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=120" data-i18n="pricing.cta">اطلب الخدمة</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3 data-i18n="pricing.p8.title">تصميم وتنفيذ مواقع إلكترونية</h3>
+        <p class="desc" data-i18n="pricing.p8.desc">تصميم وتنفيذ موقعك أو فكرتك أونلاين بالكامل، من الواجهة لحد الموقع شغال وجاهز للنشر.</p>
+        <div class="amount"><span class="from" data-i18n="pricing.price">السعر</span><span class="num" style="font-size:1.5rem;" data-i18n="pricing.custom">حسب الطلب</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p8.f1">تصميم واجهة مخصص لفكرتك</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p8.f2">تنفيذ كامل ومتجاوب على كل الشاشات</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="pricing.p8.f3">رفع الموقع وتشغيله فعليًا</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="payment.html?order=custom" data-i18n="pricing.ctaQuote">اطلب عرض سعر</a>
+      </div>
+
+    </div>
+    <p class="pricing-note" data-i18n="pricing.note">* الأسعار بداية تقريبية بالجنيه المصري وممكن تختلف حسب تعقيد التصميم وعدد المراجعات. تواصل معايا على واتساب علشان أديك سعر دقيق لطلبك.</p>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="tag" data-i18n="process.tag">إزاي بنشتغل</span>
+      <h2 data-i18n="process.title">من الفكرة للتسليم في 4 خطوات</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal"><div class="num">1</div><h4 data-i18n="process.s1.title">تبعتلي التفاصيل</h4><p data-i18n="process.s1.desc">على واتساب أو إنستجرام، تقولي عايز إيه بالظبط.</p></div>
+      <div class="process-step reveal"><div class="num">2</div><h4 data-i18n="process.s2.title">نتفق على التفاصيل</h4><p data-i18n="process.s2.desc">المقاس، الفكرة، الموعد، والسعر النهائي.</p></div>
+      <div class="process-step reveal"><div class="num">3</div><h4 data-i18n="process.s3.title">تصميم ومراجعة</h4><p data-i18n="process.s3.desc">بابدأ التصميم وبابعتلك معاينة قبل التسليم النهائي.</p></div>
+      <div class="process-step reveal"><div class="num">4</div><h4 data-i18n="process.s4.title">تستلم شغلك</h4><p data-i18n="process.s4.desc">ملفاتك جاهزة للنشر أو الطباعة فورًا.</p></div>
+    </div>
+    <div class="deposit-note reveal">
+      <p data-i18n="deposit.text">بعد ما نتفق على تفاصيل طلبك وسعره، تقدر تحجز مكانك في طابور الشغل بدفع عربون 25% من قيمة الطلب أونلاين.</p>
+      <a class="btn btn-primary btn-deposit" href="payment.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        <span data-i18n="deposit.btn">ادفع عربون طلبك الآن</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2 data-i18n="contact.title">جاهز تبدأ تصميمك؟</h2>
+      <p data-i18n="contact.desc">ابعتلي تفاصيل شغلك دلوقتي على واتساب أو إنستجرام، وهرد عليك بأقرب وقت بسعر وموعد تسليم واضحين.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="https://wa.me/201004494667" data-i18n-wa="wa.order" target="_blank" rel="noopener" data-i18n="contact.wa">راسلني على واتساب</a>
+        <a class="btn btn-ghost" href="https://instagram.com/utopia.clipper" target="_blank" rel="noopener"><span data-i18n="contact.ig">إنستجرام</span> <span dir="ltr">@utopia.clipper</span></a>
+        <a class="btn btn-ghost" href="mailto:dev.hussein.ali@gmail.com"><span data-i18n="contact.email">إيميل</span> <span dir="ltr">dev.hussein.ali@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="brand">
+          <img src="assets/logo.png" alt="UTOPIA">
+          <span class="word">UTOPIA<span>.</span></span>
+        </a>
+        <p data-i18n="footer.desc">استوديو تصميم لطلاب الجامعات والبراندات: سوشيال ميديا، لوجوهات، اسايمنتات وبروجكتات بشكل احترافي.</p>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="footer.quick">روابط سريعة</h5>
+        <ul>
+          <li><a href="#services" data-i18n="nav.services">خدماتنا</a></li>
+          <li><a href="#universities" data-i18n="nav.universities">جامعاتنا</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">الأسعار</a></li>
+          <li><a href="#process" data-i18n="footer.process">إزاي بنشتغل</a></li>
+          <li><a href="payment.html" data-i18n="footer.deposit">ادفع عربون طلبك</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="footer.contact">تواصل</h5>
+        <ul>
+          <li><a href="https://wa.me/201004494667" target="_blank" rel="noopener" data-i18n="footer.wa">واتساب</a></li>
+          <li><a href="https://instagram.com/utopia.clipper" target="_blank" rel="noopener"><span dir="ltr">instagram.com/utopia.clipper</span></a></li>
+          <li><a href="mailto:dev.hussein.ali@gmail.com"><span dir="ltr">dev.hussein.ali@gmail.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="footer.copyright">© 2026 UTOPIA — جميع الحقوق محفوظة</span>
+      <div class="social-row">
+        <a href="https://instagram.com/utopia.clipper" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://wa.me/201004494667" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.27-1.38a9.9 9.9 0 004.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.37c0-4.55 3.7-8.25 8.25-8.25 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 012.41 5.83c0 4.55-3.7 8.22-8.25 8.22z"/></svg>
+        </a>
+        <a href="mailto:dev.hussein.ali@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-fab" href="https://wa.me/201004494667" data-i18n-wa="wa.order" target="_blank" rel="noopener" data-i18n-aria="fab.aria" aria-label="راسلني على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.27-1.38a9.9 9.9 0 004.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.37c0-4.55 3.7-8.25 8.25-8.25 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 012.41 5.83c0 4.55-3.7 8.22-8.25 8.22z"/></svg>
+</a>
+
+<div class="gift-overlay" id="giftOverlay">
+  <div class="gift-modal" role="dialog" data-i18n-aria="gift.label" aria-label="هدية يومية">
+    <div class="gift-modal-head">
+      <img src="assets/logo.png" alt="UTOPIA">
+      <div>
+        <strong data-i18n="gift.title">هديتك اليومية 🎁</strong>
+        <span data-i18n="gift.sub">اختار صندوق واحد بس — حظك النهاردة جواه!</span>
+      </div>
+    </div>
+
+    <div class="gift-step" id="giftPickStep">
+      <p class="gift-hint" data-i18n="gift.hint">في 3 صناديق: واحد فيه خصم 25%، واحد 15%، والتالت… ممكن يكون مش يومك 😅</p>
+      <div class="gift-boxes" id="giftBoxes"></div>
+    </div>
+
+    <div class="gift-step" id="giftResultStep" hidden>
+      <div class="gift-result-icon" id="giftResultIcon">🎉</div>
+      <h2 class="gift-result-title" id="giftResultTitle"></h2>
+      <p class="gift-result-msg" id="giftResultMsg"></p>
+      <div class="gift-code-row">
+        <span class="gift-code" id="giftCodeDisplay"></span>
+        <button type="button" class="btn btn-primary gift-copy-btn" id="giftCopyCode" data-i18n="gift.copy">نسخ الكود</button>
+      </div>
+      <p class="gift-code-note" data-i18n="gift.codeNote">انسخ الكود واستخدمه في صفحة دفع العربون — كود واحد بس لكل طلب</p>
+      <a class="btn btn-ghost gift-pay-link" id="giftPayLink" href="payment.html" data-i18n="gift.goPay">روح ادفع العربون</a>
+      <div class="gift-timer-wrap">
+        <span data-i18n="gift.timerLabel">هديتك الجاية بعد:</span>
+        <strong id="giftTimer">24:00:00</strong>
+      </div>
+      <button type="button" class="btn btn-primary gift-enter-btn" id="giftEnterBtn" data-i18n="gift.enter">ادخل الموقع</button>
+    </div>
+  </div>
+</div>
+
+<div class="chat-overlay" id="chatOverlay"></div>
+<div class="chat-widget" id="chatWidget" role="dialog" data-i18n-aria="chat.label" aria-label="مساعد يوتوبيا">
+  <div class="chat-head">
+    <img src="assets/logo.png" alt="UTOPIA">
+    <div class="chat-head-text">
+      <strong data-i18n="chat.title">مساعد يوتوبيا</strong>
+      <span data-i18n="chat.sub">بيرد على أكتر الأسئلة شيوعًا</span>
+    </div>
+    <button class="chat-close" id="chatCloseBtn" data-i18n-aria="chat.close" aria-label="قفل الشات">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-questions" id="chatQuestions"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/gift-box.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
